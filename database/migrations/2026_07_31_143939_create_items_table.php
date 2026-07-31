@@ -17,10 +17,9 @@ return new class extends Migration
             $table->string('product_name');
             $table->foreignId('location_id')->constrained('locations')->onDelete('cascade');
             $table->integer('quantity')->default(1);
+            $table->integer('entry_number')->default(1);
             $table->string('barcode_value')->unique();
             $table->timestamps();
-
-            $table->unique(['product_id', 'location_id']);
         });
     }
 

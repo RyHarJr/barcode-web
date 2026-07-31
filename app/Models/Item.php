@@ -11,7 +11,9 @@ class Item extends Model
         'product_name',
         'location_id',
         'quantity',
+        'entry_number',
         'barcode_value',
+        'notes',
     ];
 
     public function location()
