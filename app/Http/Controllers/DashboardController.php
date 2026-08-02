@@ -14,7 +14,7 @@ class DashboardController extends Controller
         $totalSku = Item::distinct('product_id')->count('product_id');
         $totalQuantity = Item::sum('quantity');
         $totalLocations = Location::count();
-        $recentItems = Item::with('location')->orderBy('created_at', 'desc')->take(8)->get();
+        $recentItems = Item::with('location')->orderBy('created_at', 'desc')->take(5)->get();
         $locationStats = Location::withCount('items')->orderBy('items_count', 'desc')->take(6)->get();
 
         return view('dashboard.index', compact(

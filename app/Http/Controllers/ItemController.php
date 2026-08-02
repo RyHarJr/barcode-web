@@ -32,7 +32,7 @@ class ItemController extends Controller
             });
         }
 
-        $items = $query->orderBy('created_at', 'desc')->paginate(12)->withQueryString();
+        $items = $query->orderBy('created_at', 'desc')->paginate(10)->withQueryString();
 
         return view('dashboard.items.index', compact('items', 'locations'));
     }

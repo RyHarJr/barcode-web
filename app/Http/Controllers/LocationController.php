@@ -17,7 +17,7 @@ class LocationController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $locations = $query->orderBy('name', 'asc')->paginate(12)->withQueryString();
+        $locations = $query->orderBy('name', 'asc')->paginate(10)->withQueryString();
 
         return view('dashboard.locations.index', compact('locations'));
     }
