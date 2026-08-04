@@ -160,13 +160,13 @@
                                     <div>
                                         <div
                                             class="text-[10px] text-slate-400 uppercase font-bold tracking-widest mb-1.5">
-                                            Nama Produk</div>
+                                            DESCRIPTION</div>
                                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
-                                            {{ $item->product_name }}</h2>
+                                            {{ $item->product->name }}</h2>
                                         <div class="inline-flex items-center gap-2 mt-2">
                                             <span
-                                                class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-mono-code font-semibold border border-slate-200">SKU:
-                                                {{ $item->product_id }}</span>
+                                                class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-mono-code font-semibold border border-slate-200">ID:
+                                                {{ $item->product->sku }}</span>
                                         </div>
                                     </div>
                                     <div
@@ -239,7 +239,7 @@
                                             class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-2">
                                             Status Item</div>
                                         <div class="text-lg sm:text-xl font-medium text-slate-200">
-                                            Produk Ke-<span
+                                            Order Ke-<span
                                                 class="font-bold text-white">{{ $item->entry_number }}</span> dari
                                             <span class="font-bold text-blue-400">{{ $item->location->name }}</span>
                                         </div>
@@ -350,7 +350,7 @@
                         fps: 10,
                         qrbox: {
                             width: 250,
-                            height: 100
+                            height: 250
                         },
                         aspectRatio: 1.0
                     },

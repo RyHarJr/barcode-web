@@ -29,11 +29,10 @@ class ItemsExport implements FromQuery, WithHeadings, WithMapping, ShouldAutoSiz
 
         if ($this->request->filled('search')) {
             $search = $this->request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('product_id', 'like', "%{$search}%")
-                  ->orWhere('product_name', 'like', "%{$search}%")
-                  ->orWhere('barcode_value', 'like', "%{$search}%");
-            });
+            $query->whereHas('product', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('sku', 'like', "%{$search}%");
+            })->orWhere('barcode_value', 'like', "%{$search}%");
         }
 
         if ($this->request->filled('location_id')) {
@@ -68,8 +67,8 @@ class ItemsExport implements FromQuery, WithHeadings, WithMapping, ShouldAutoSiz
     {
         return [
             $item->id,
-            $item->product_id,
-            $item->product_name,
+            $item->product->sku ?? '',
+            $item->product->name ?? '',
             $item->location ? $item->location->name : 'Tanpa Lokasi',
             $item->quantity,
             $item->entry_number,

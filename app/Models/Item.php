@@ -8,7 +8,6 @@ class Item extends Model
 {
     protected $fillable = [
         'product_id',
-        'product_name',
         'location_id',
         'quantity',
         'entry_number',
@@ -19,5 +18,10 @@ class Item extends Model
     public function location()
     {
         return $this->belongsTo(Location::class);
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
     }
 }

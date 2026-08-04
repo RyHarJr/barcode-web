@@ -7,6 +7,7 @@
     <title>@yield('title', 'Barcoventory - Manajemen Inventori Barcode')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 </head>
 
@@ -53,13 +54,22 @@
                 Master Lokasi
             </a>
 
+            <a href="{{ route('products.index') }}"
+                class="sidebar-link {{ request()->routeIs('products.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                Master Barang
+            </a>
+
             <a href="{{ route('items.index') }}"
                 class="sidebar-link {{ request()->routeIs('items.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-medium">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                 </svg>
-                Data Barang
+                Data Inventory
             </a>
         </nav>
 
@@ -157,7 +167,18 @@
             <span class="text-[11px] tracking-wide font-mono-code">Lokasi</span>
         </a>
 
-        <!-- DATA BARANG -->
+        <!-- MASTER BARANG -->
+        <a href="{{ route('products.index') }}"
+            class="flex flex-col items-center justify-center py-1 px-3 rounded-lg transition-all duration-200 {{ request()->routeIs('products.*') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-white' }}">
+            <svg class="w-6 h-6 mb-1 {{ request()->routeIs('products.*') ? 'text-blue-400' : 'text-slate-400' }}"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span class="text-[11px] tracking-wide font-mono-code">Barang</span>
+        </a>
+
+        <!-- DATA INVENTORY -->
         <a href="{{ route('items.index') }}"
             class="flex flex-col items-center justify-center py-1 px-3 rounded-lg transition-all duration-200 {{ request()->routeIs('items.*') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-white' }}">
             <svg class="w-6 h-6 mb-1 {{ request()->routeIs('items.*') ? 'text-blue-400' : 'text-slate-400' }}"
@@ -165,7 +186,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
             </svg>
-            <span class="text-[11px] tracking-wide font-mono-code">Data Barang</span>
+            <span class="text-[11px] tracking-wide font-mono-code">Inventory</span>
         </a>
 
         <!-- PROFIL MOBILE -->

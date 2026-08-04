@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ScanController;
@@ -20,7 +21,15 @@ Route::middleware('auth')->prefix('dashboard')->group(function () {
 
     Route::get('/locations/export', [LocationController::class, 'export'])->name('locations.export');
     Route::resource('locations', LocationController::class)->except(['create', 'edit', 'show']);
+
+    Route::get('/products/template', [ProductController::class, 'downloadTemplate'])->name('products.template');
+    Route::post('/products/import', [ProductController::class, 'import'])->name('products.import');
+    Route::get('/products/export', [ProductController::class, 'export'])->name('products.export');
+    Route::get('/products/search', [ProductController::class, 'search'])->name('products.search');
+    Route::resource('products', ProductController::class)->except(['create', 'edit', 'show']);
     
+    Route::get('/items/template', [ItemController::class, 'downloadTemplate'])->name('items.template');
+    Route::post('/items/import', [ItemController::class, 'import'])->name('items.import');
     Route::get('/items/export', [ItemController::class, 'export'])->name('items.export');
     Route::resource('items', ItemController::class)->except(['create', 'edit', 'show']);
 

@@ -89,7 +89,7 @@
                         <thead>
                             <tr>
                                 <th>ID PRODUK</th>
-                                <th>NAMA PRODUK</th>
+                                <th>DESCRIPTION</th>
                                 <th>LOKASI</th>
                                 <th>KUANTITAS</th>
                                 <th>WAKTU MASUK</th>
@@ -101,29 +101,29 @@
                                     <td>
                                         <span
                                             class="font-mono-code text-xs bg-slate-100 px-2 py-1 rounded text-slate-700 font-semibold">
-                                            {{ $item->product_id }}
+                                            {{ $item->product->sku }}
                                         </span>
                                     </td>
                                     <td class="font-semibold text-slate-900">
                                         <div class="flex items-center gap-2 flex-wrap">
-                                            <span>{{ $item->product_name }}</span>
+                                            <span>{{ $item->product->name }}</span>
                                             @if ($item->entry_number > 1)
                                                 <span
                                                     class="inline-flex items-center gap-1 bg-indigo-100 text-indigo-950 border border-indigo-300 text-[11px] font-mono-code font-bold px-2 py-0.5 rounded-md shadow-sm"
-                                                    title="Produk ke-{{ $item->entry_number }} dari produk sebelumnya yang diinput di lokasi ini">
+                                                    title="Entry ke-{{ $item->entry_number }} dari produk sebelumnya yang diinput di lokasi ini">
                                                     <svg class="w-3.5 h-3.5 text-indigo-700" fill="none"
                                                         stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round"
                                                             stroke-width="2"
                                                             d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                                                     </svg>
-                                                    PRODUK KE-{{ $item->entry_number }}
+                                                    Entry Ke-{{ $item->entry_number }}
                                                 </span>
                                             @else
                                                 <span
                                                     class="inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-mono-code px-1.5 py-0.5 rounded"
                                                     title="Produk pertama untuk item ini di lokasi ini">
-                                                    PRODUK KE-1
+                                                    Entry Ke-1
                                                 </span>
                                             @endif
                                         </div>
